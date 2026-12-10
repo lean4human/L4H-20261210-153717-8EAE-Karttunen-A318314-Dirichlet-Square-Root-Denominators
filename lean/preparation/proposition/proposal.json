@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $g(n)=\\mathrm{A068068}(n)$ count its positive odd unitary divisors, namely divisors $d\\mid n$ with $d$ odd and $\\gcd(d,n/d)=1$. Define the rational sequence $f$ on the positive integers by\n$$\nf(1)=1,\\qquad f(n)=\\frac{g(n)-\\sum_{d\\mid n,\\ 1<d<n} f(d)f(n/d)}{2}\\quad(n>1).\n$$",
+      "id": "odd-unitary-count-and-recurrence",
+      "lean_fragment": "def a318314OddUnitaryCount (n : ℕ) : ℕ :=\n  (n.divisors.filter fun d => Odd d ∧ Nat.Coprime d (n / d)).card\n\ndef a318314Interior (n : ℕ) : Finset ℕ :=\n  n.divisors.filter fun d => 1 < d ∧ d < n\n\ndef a318314SourceSpec (u : ℕ → ℚ) : Prop :=\n  u 1 = 1 ∧ ∀ n, 1 < n →\n    u n = ((a318314OddUnitaryCount n : ℚ) -\n      ∑ d ∈ a318314Interior n, u d * u (n / d)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)=\\operatorname{den}(f(n))$, where $\\operatorname{den}$ is the positive denominator in lowest terms, with $\\operatorname{den}(0)=1$.",
+      "id": "reduced-denominator",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ f : ℕ → ℚ,\n    let a := fun n => (f n).den\n    a318314SourceSpec f ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence determines $f$ uniquely on the positive integers. The formal statement includes its existence and positive-index uniqueness and verifies that the natural-number exponent in the combined formula agrees with the ordinary integer expression.",
+      "id": "recurrence-existence-and-uniqueness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ f : ℕ → ℚ,\n    let a := fun n => (f n).den\n    a318314SourceSpec f ∧\n    (∀ u : ℕ → ℚ, a318314SourceSpec u → ∀ n, 0 < n → u n = f n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $v_p(n)$ for the exponent of the prime $p$ in $n$ and $s(e)=\\mathrm{A000120}(e)$ for the sum of the binary digits of $e$, including $s(0)=0$. Define $T(e)=\\mathrm{A005187}(e)$ by $T(0)=0$ and $T(e)=e+T(\\lfloor e/2\\rfloor)$ for $e>0$. The auxiliary sequence $B(n)=\\mathrm{A317934}(n)$ is independently specified by",
+      "id": "binary-weight-and-halving-sum",
+      "lean_fragment": "def a318314BinaryWeight (e : ℕ) : ℕ := (Nat.digits 2 e).sum\n\ndef a318314HalvingSum (e : ℕ) : ℕ :=\n  if he : e = 0 then 0 else e + a318314HalvingSum (e / 2)\ntermination_by e\ndecreasing_by exact Nat.div_lt_self (Nat.pos_of_ne_zero he) (by decide)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $v_p(n)$ for the exponent of the prime $p$ in $n$ and $s(e)=\\mathrm{A000120}(e)$ for the sum of the binary digits of $e$, including $s(0)=0$. Define $T(e)=\\mathrm{A005187}(e)$ by $T(0)=0$ and $T(e)=e+T(\\lfloor e/2\\rfloor)$ for $e>0$. The auxiliary sequence $B(n)=\\mathrm{A317934}(n)$ is independently specified by\n$$\nB(n)=\\prod_{p\\mid n,\\ p\\text{ prime}} 2^{v_p(n)-s(v_p(n))}.\n$$\nHere $\\mathrm{A006519}(n)=2^{v_2(n)}$, $\\mathrm{A011371}(e)=e-s(e)$, and $\\mathrm{A000035}(p)=p\\bmod 2$. All empty products equal $1$. The exponents in the formulas use ordinary integer subtraction.",
+      "id": "independent-auxiliary-and-two-part",
+      "lean_fragment": "def a318314Auxiliary (n : ℕ) : ℕ :=\n  n.factorization.prod fun _ e => 2 ^ (e - a318314BinaryWeight e)\n\ndef a318314TwoPart (n : ℕ) : ℕ := 2 ^ n.factorization 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every positive integer $n$,\n  $$a(n)=\\mathrm{A006519}(n)\\,\\mathrm{A317934}(n)=2^{v_2(n)}B(n).$$",
+      "id": "global-product-identity",
+      "lean_fragment": "    (∀ n, 0 < n → a n = a318314TwoPart n * a318314Auxiliary n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The function $a$ is multiplicative: $a(1)=1$ and $a(mn)=a(m)a(n)$ for all positive coprime integers $m,n$.",
+      "id": "unit-and-coprime-multiplicativity",
+      "lean_fragment": "    a 1 = 1 ∧\n    (∀ m n, 0 < m → 0 < n → Nat.Coprime m n → a (m * n) = a m * a n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every nonnegative integer $e$,\n  $$a(2^e)=2^{T(e)}.$$",
+      "id": "two-power-formula",
+      "lean_fragment": "    (∀ e, a (2 ^ e) = 2 ^ a318314HalvingSum e) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every odd prime $p$ and nonnegative integer $e$,\n  $$a(p^e)=2^{e-s(e)}.$$",
+      "id": "odd-prime-power-formula",
+      "lean_fragment": "    (∀ p e, Nat.Prime p → p ≠ 2 → a (p ^ e) = 2 ^ (e - a318314BinaryWeight e)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Equivalently, the prime-power formulas combine into\n  $$a(p^e)=2^{(2-(p\\bmod 2))e-s(e)}$$\n  for every prime $p$ and every nonnegative integer $e$.\n\nThe recurrence determines $f$ uniquely on the positive integers. The formal statement includes its existence and positive-index uniqueness and verifies that the natural-number exponent in the combined formula agrees with the ordinary integer expression.",
+      "id": "unified-prime-power-and-integer-exponent",
+      "lean_fragment": "    (∀ p e, Nat.Prime p →\n      a (p ^ e) = 2 ^ ((2 - p % 2) * e - a318314BinaryWeight e) ∧\n      (((2 - p % 2) * e - a318314BinaryWeight e : ℕ) : ℤ) =\n        (2 - (p : ℤ) % 2) * e - a318314BinaryWeight e)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d0b916df57c71b9b272b742d257ea918fd95836e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement gives the rational recurrence and makes its existence and positive-index uniqueness explicit. It includes the global product, coprime multiplicativity and all prime-power formulas.",
+      "credit": "Antti Karttunen and Andrew Howroyd authored OEIS A318314. Karttunen proposed the formulas on September 3–7, 2018. Trureturing supplies the subsequent complete formal proof via whole_block.",
+      "motivation": "The reduced denominators of a rational Dirichlet convolution square root encode how its values behave under prime factorization. The conjecture asks for the exact denominator at each positive index.",
+      "statement": "For the denominator sequence $a$ defined below, prove the entire conjectured block in OEIS A318314:\n\n- For every positive integer $n$,\n  $$a(n)=\\mathrm{A006519}(n)\\,\\mathrm{A317934}(n)=2^{v_2(n)}B(n).$$\n- The function $a$ is multiplicative: $a(1)=1$ and $a(mn)=a(m)a(n)$ for all positive coprime integers $m,n$.\n- For every nonnegative integer $e$,\n  $$a(2^e)=2^{T(e)}.$$\n- For every odd prime $p$ and nonnegative integer $e$,\n  $$a(p^e)=2^{e-s(e)}.$$\n- Equivalently, the prime-power formulas combine into\n  $$a(p^e)=2^{(2-(p\\bmod 2))e-s(e)}$$\n  for every prime $p$ and every nonnegative integer $e$.\n\nThe recurrence determines $f$ uniquely on the positive integers. The formal statement includes its existence and positive-index uniqueness and verifies that the natural-number exponent in the combined formula agrees with the ordinary integer expression.",
+      "title": "Karttunen's denominator conjecture for the Dirichlet square root in OEIS A318314"
+    },
+    "zh": {
+      "contribution": "形式化命题给出有理递推，明确其存在性和正指标唯一性，并包含全局乘积式、互素乘性和全部素数幂公式。",
+      "credit": "Antti Karttunen 与 Andrew Howroyd 署名创建 OEIS A318314。Karttunen 于 2018 年 9 月 3–7 日提出公式。Trureturing 的固定声明 whole_block 给出了后续完整形式化解答。",
+      "motivation": "有理狄利克雷卷积平方根的既约分母反映其取值与素因子分解的关系。猜想要求确定每个正指标的确切分母。",
+      "statement": "对于下文定义的分母数列 $a$，证明 OEIS A318314 中整组猜想公式：\n\n- 对所有正整数 $n$，\n  $$a(n)=\\mathrm{A006519}(n)\\,\\mathrm{A317934}(n)=2^{v_2(n)}B(n).$$\n- 函数 $a$ 具有乘性，即 $a(1)=1$，且对所有互素的正整数 $m,n$，有 $a(mn)=a(m)a(n)$。\n- 对所有非负整数 $e$，\n  $$a(2^e)=2^{T(e)}.$$\n- 对所有奇素数 $p$ 及非负整数 $e$，\n  $$a(p^e)=2^{e-s(e)}.$$\n- 等价地，统一的素数幂公式为\n  $$a(p^e)=2^{(2-(p\\bmod 2))e-s(e)},$$\n  对任意素数 $p$ 及非负整数 $e$ 均成立。\n\n递推式在正整数上唯一确定 $f$。形式化命题同时包含其存在性、正指标上的唯一性，以及统一公式中的自然数指数与通常整数表达式的一致性。",
+      "title": "Karttunen 关于 OEIS A318314 狄利克雷卷积平方根分母的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153717-8EAE-Karttunen-A318314-Dirichlet-Square-Root-Denominators",
+  "review_scope": {
+    "boundary_cases": "The unit starts the recurrence, the prime-factor support at one is empty, and exponent zero gives index one in each prime-power clause. Index zero is outside the source offset and uniqueness assertion.",
+    "correspondence": {
+      "conclusion": "The target includes existence and positive-index uniqueness, the product identity, unit value, coprime multiplicativity and all three statements of the prime-power formulas.",
+      "correspondence": "The definitions and conjuncts correspond to the source. There is an explicit integer equality for the unified exponent. The digit-sum bound explains the other subtractions.",
+      "definitions": "The target uses odd unitary divisor count, rational recursion over interior divisors, reduced denominator, binary digit sum, halving sum, and the two independently prescribed factors.",
+      "hypotheses": "Indices are positive and multiplicativity uses positive coprime pairs. Prime-power clauses cover natural exponents and impose the indicated prime domains.",
+      "reviewer": "site-review-jYShFg77htaX3aqQ3BqBQaRV28TDrmvrEAgKwKHsCyg",
+      "scope": "The start and end markers enclose one conjecture. The formula introduced by “Equally” combines the preceding prime cases. The fixed later proof covers the entire block.",
+      "source_statement": "OEIS A318314 internal revision #26 gives the recurrence at %F HTML line 169, the conjectured block at lines 175–184, and the start index at line 232."
+    },
+    "dependencies": "The target uses Mathlib natural divisors, coprimality, factorization, binary digits and rational denominators. The fixed Trureturing declaration supplies the proof. Lean verification is assigned to server and repository CI.",
+    "domains": "The witness is Nat → Rat with recurrence specified at positive indices. The denominator and factorization exponents are natural numbers. The cast equation compares the exponent with the integer parity expression.",
+    "nonvacuity": "Existence is explicit. The recursion refers to earlier positive arguments and the fixed Trureturing theorem supplies a witness and positive-index uniqueness.",
+    "preparer": "site-publication-d0b916df57c71b9b272b742d257ea918fd95836e",
+    "reviewer": "site-review-jYShFg77htaX3aqQ3BqBQaRV28TDrmvrEAgKwKHsCyg",
+    "source_sha256": "f63ee3bb11d3496ccfd1351b01865e204474ef008fdaea7d1c7f038d7db7ff38",
+    "target_digest": "101f1392b9c04459b9fc8f2f15abcb5e579d135da5386c99438690cbd38d54d6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antti Karttunen"
+    ],
+    "locator": "%F recurrence for f(n), followed by the block headed “From _Antti Karttunen_, Sep 03-07 2018: (Start, conjectured formulas)”, through the all-prime formula.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen and Andrew Howroyd authored OEIS A318314. Karttunen proposed the conjectured formulas on September 3–7, 2018. Trureturing subsequently established the full proposition in the Lean theorem whole_block in OeisA318314.lean at the cited fixed revision.",
+    "revision": "d0b916df57c71b9b272b742d257ea918fd95836e",
+    "sha256": "f63ee3bb11d3496ccfd1351b01865e204474ef008fdaea7d1c7f038d7db7ff38"
+  },
+  "source_digest": "f63ee3bb11d3496ccfd1351b01865e204474ef008fdaea7d1c7f038d7db7ff38",
+  "sources": {
+    "README.md": {
+      "sha256": "f63ee3bb11d3496ccfd1351b01865e204474ef008fdaea7d1c7f038d7db7ff38"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef a318314OddUnitaryCount (n : ℕ) : ℕ :=\n  (n.divisors.filter fun d => Odd d ∧ Nat.Coprime d (n / d)).card\n\ndef a318314Interior (n : ℕ) : Finset ℕ :=\n  n.divisors.filter fun d => 1 < d ∧ d < n\n\ndef a318314SourceSpec (u : ℕ → ℚ) : Prop :=\n  u 1 = 1 ∧ ∀ n, 1 < n →\n    u n = ((a318314OddUnitaryCount n : ℚ) -\n      ∑ d ∈ a318314Interior n, u d * u (n / d)) / 2\n\ndef a318314BinaryWeight (e : ℕ) : ℕ := (Nat.digits 2 e).sum\n\ndef a318314HalvingSum (e : ℕ) : ℕ :=\n  if he : e = 0 then 0 else e + a318314HalvingSum (e / 2)\ntermination_by e\ndecreasing_by exact Nat.div_lt_self (Nat.pos_of_ne_zero he) (by decide)\n\ndef a318314Auxiliary (n : ℕ) : ℕ :=\n  n.factorization.prod fun _ e => 2 ^ (e - a318314BinaryWeight e)\n\ndef a318314TwoPart (n : ℕ) : ℕ := 2 ^ n.factorization 2\n\ndef wishpool_target_prop : Prop :=\n  ∃ f : ℕ → ℚ,\n    let a := fun n => (f n).den\n    a318314SourceSpec f ∧\n    (∀ u : ℕ → ℚ, a318314SourceSpec u → ∀ n, 0 < n → u n = f n) ∧\n    (∀ n, 0 < n → a n = a318314TwoPart n * a318314Auxiliary n) ∧\n    a 1 = 1 ∧\n    (∀ m n, 0 < m → 0 < n → Nat.Coprime m n → a (m * n) = a m * a n) ∧\n    (∀ e, a (2 ^ e) = 2 ^ a318314HalvingSum e) ∧\n    (∀ p e, Nat.Prime p → p ≠ 2 → a (p ^ e) = 2 ^ (e - a318314BinaryWeight e)) ∧\n    (∀ p e, Nat.Prime p →\n      a (p ^ e) = 2 ^ ((2 - p % 2) * e - a318314BinaryWeight e) ∧\n      (((2 - p % 2) * e - a318314BinaryWeight e : ℕ) : ℤ) =\n        (2 - (p : ℤ) % 2) * e - a318314BinaryWeight e)\n",
+    "state": "preparing",
+    "target_digest": "101f1392b9c04459b9fc8f2f15abcb5e579d135da5386c99438690cbd38d54d6"
+  },
+  "target_id": "proposition"
+}

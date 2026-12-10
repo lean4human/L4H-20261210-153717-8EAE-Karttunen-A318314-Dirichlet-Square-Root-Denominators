@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "There are no interior divisors at a prime. The separate base clause gives the value at one.",
+      "clause": "odd-unitary-count-and-recurrence",
+      "conclusion": "SourceSpec gives one at one and divides the rational difference of the count and the interior sum by two.",
+      "definitions": "Oddness and coprimality with the complementary divisor filter the count. All interior divisors enter the separate sum.",
+      "dependencies": "The Lean expression uses Mathlib divisors, oddness, coprimality, finite sums and the rational coercion of the count.",
+      "hypotheses": "The divisor finset supplies divisibility, and the recurrence summation imposes the strict inequalities 1 < d < n.",
+      "nonvacuity": "Both arguments in each product are earlier positive indices, so the recursion proceeds from the unit value.",
+      "quantifiers": "The base equation is at one, and the recurrence ranges over all natural n strictly greater than one.",
+      "scope_and_credit": "The count and recurrence come from the Karttunen–Howroyd entry at %N line 157 and %F line 169.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalized denominator of the rational zero is one.",
+      "clause": "reduced-denominator",
+      "conclusion": "Each conjunct involving a uses the denominator of the recurrence value.",
+      "definitions": "The term (f n).den is the reduced positive denominator of the rational value of the recurrence witness.",
+      "dependencies": "The denominator operation is Rat.den on Mathlib’s reduced rational type.",
+      "hypotheses": "The witness has rational values and is required to satisfy the source recurrence.",
+      "nonvacuity": "The witness is part of the existential assertion, and its unit value yields denominator one at index one.",
+      "quantifiers": "The local function a takes the denominator at each natural argument used in the positive-index conclusions.",
+      "scope_and_credit": "The defining %F record links a to f. The archive states the reduced-denominator convention explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All witnesses take value one at one. Index zero lies outside the source domain and uniqueness assertion.",
+      "clause": "recurrence-existence-and-uniqueness",
+      "conclusion": "The target asserts that the recurrence has a solution and determines each of its positive-index values.",
+      "definitions": "SourceSpec gives the unit base value and rational recursion for natural indices greater than one.",
+      "dependencies": "Both recurrence arguments decrease at positive indices. The fixed source_solution_unique has the corresponding specification and uniqueness.",
+      "hypotheses": "The witness satisfies SourceSpec. The comparison applies to another function satisfying the same specification.",
+      "nonvacuity": "The existential conjunct requires an actual witness, and fixed whole_block supplies one with the required uniqueness.",
+      "quantifiers": "There exists a rational function f, and every rational function u with SourceSpec agrees with f for all positive indices.",
+      "scope_and_credit": "The README states this formal obligation for the recurrence that defines the source sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The digit sum of zero is zero and the explicit zero branch gives T(0)=0.",
+      "clause": "binary-weight-and-halving-sum",
+      "conclusion": "The definitions give A000120 and A005187, the digit sum and the halving sum used in the conjecture.",
+      "definitions": "The target sums the base-two digits and defines the halving sum through the zero case and natural division by two.",
+      "dependencies": "Nat.digits supplies the base-two digits, and the strict bound for division by two justifies termination.",
+      "hypotheses": "On the positive branch, division by two is floor division and strictly decreases e.",
+      "nonvacuity": "The zero branch gives the base value, and repeated positive halving reaches that branch.",
+      "quantifiers": "The binary weight and halving sum are defined on all natural exponents including zero.",
+      "scope_and_credit": "Karttunen’s formulas cite A000120 and A005187. The archive records the respective digit and halving definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime-factor product at one is empty, and the two-part exponent is zero when two does not divide n.",
+      "clause": "independent-auxiliary-and-two-part",
+      "conclusion": "The auxiliary contributes at each prime a power of two with exponent equal to the valuation minus its binary digit sum.",
+      "definitions": "The two-part is two to the factorization exponent at two. The auxiliary product uses the support of the prime factorization.",
+      "dependencies": "The definitions use natural factorization and its finite product. Fixed auxiliary_structure identifies the intended local factors.",
+      "hypotheses": "For positive n the support consists of primes dividing n. Their exponents dominate their binary weights.",
+      "nonvacuity": "The factors are fixed through factorization and digit sums before the denominator identity is asserted.",
+      "quantifiers": "The two independent factors are evaluated at each positive integer in the global identity.",
+      "scope_and_credit": "A006519 and A317934 are the two factors named in Karttunen’s first conjectured formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the valuation is zero and the factorization support is empty, giving one on the right.",
+      "clause": "global-product-identity",
+      "conclusion": "The denominator equals the product of the two-part and A317934 at the same positive index.",
+      "definitions": "The terms are the reduced denominator a n, the two-part and the independent auxiliary factor B evaluated at n.",
+      "dependencies": "The clause uses Rat.den, the factorization exponent at two and the auxiliary product over prime divisors.",
+      "hypotheses": "The only index premise for the global product identity is strict positivity of n.",
+      "nonvacuity": "The denominator comes from the required recurrence witness, and the two factors have independent definitions.",
+      "quantifiers": "The equality ranges over all positive natural indices, including the unit.",
+      "scope_and_credit": "This is the first claimed equality in the marked Karttunen %F block at HTML line 178.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs containing one are within the domain and agree with the separate unit conjunct.",
+      "clause": "unit-and-coprime-multiplicativity",
+      "conclusion": "The unit denominator is one and the denominator at the product equals the product of the denominators.",
+      "definitions": "The natural coprimality predicate defines the domain of the product law for a.",
+      "dependencies": "The two conjuncts use Rat.den via a, natural multiplication and Nat.Coprime.",
+      "hypotheses": "The product law uses a positive coprime pair.",
+      "nonvacuity": "The premises hold at pairs with one argument one and at distinct primes.",
+      "quantifiers": "The two arguments range over positive naturals. The unit value is a separate conjunct.",
+      "scope_and_credit": "The words “thus multiplicative” at %F HTML line 178 make this a conclusion of Karttunen’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At e=0 the argument is one and the right side is two to zero.",
+      "clause": "two-power-formula",
+      "conclusion": "For every e the denominator at two to the e equals two raised to T(e).",
+      "definitions": "The left side evaluates a at the power of two. The right exponent is the halving sum.",
+      "dependencies": "The formula uses the explicit halving sum definition and natural exponentiation.",
+      "hypotheses": "The exponent domain includes zero with no further restriction on e.",
+      "nonvacuity": "Every natural exponent yields a positive argument because the base is two.",
+      "quantifiers": "The prime is fixed to two and the exponent ranges over all natural numbers.",
+      "scope_and_credit": "This is Karttunen’s p=2 formula with A005187 at %F HTML line 178.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At e=0 the argument and right side are one. The prime two has its own conjunct.",
+      "clause": "odd-prime-power-formula",
+      "conclusion": "At each such prime the denominator at p to the e equals two to the difference of e and its binary digit sum.",
+      "definitions": "Natural primality and inequality to two characterize the odd-prime domain. The exponent uses the binary digit sum.",
+      "dependencies": "The binary digit sum is bounded by e, so natural subtraction gives the same exponent as integer subtraction here.",
+      "hypotheses": "The hypothesis says p is prime and p differs from two.",
+      "nonvacuity": "Odd primes exist, and their natural powers give positive indices.",
+      "quantifiers": "The prime and exponent are universally quantified, with all natural exponents included.",
+      "scope_and_credit": "This is the odd-prime formula using A011371 in Karttunen’s %F block and its archived digit-sum identification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At e=0 both exponent expressions are zero. The parity factor is two at prime two and one at odd primes.",
+      "clause": "unified-prime-power-and-integer-exponent",
+      "conclusion": "The target gives the uniform power of two and equates its natural exponent with the source integer expression.",
+      "definitions": "The remainder modulo two gives parity. The formula multiplies e by the parity factor before subtracting the digit sum.",
+      "dependencies": "The Lean cast compares the full natural exponent with the remainder, multiplication and subtraction expression over integers.",
+      "hypotheses": "Primality is the only premise for the unified prime-power assertion.",
+      "nonvacuity": "The domain includes two and each odd prime, with the cast assertion for every allowed exponent.",
+      "quantifiers": "Both the denominator formula and the cast identity are universal over primes and all natural exponents.",
+      "scope_and_credit": "The record introduced by “Equally” gives the all-prime formula, and the README specifies the integer exponent obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e4ce71d3e20232b1d1cbfe2925138a45ac435a6018352159936dbc21790ca86a",
+  "repository": "lean4human/L4H-20261210-153717-8EAE-Karttunen-A318314-Dirichlet-Square-Root-Denominators",
+  "reviewer_operation": "site-review-jYShFg77htaX3aqQ3BqBQaRV28TDrmvrEAgKwKHsCyg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the recurrence at %F HTML line 169 and the entire marked conjecture at lines 175–184 of OEIS A318314 internal revision #26. The frozen text and Lean target cover the reduced denominator and independent factors, existence and positive-index uniqueness, the global product, the unit and coprime law, and the prime-power clauses at two, odd primes and all primes. The natural exponents include zero and the final equality preserves the ordinary integer expression. The comments, code and cross-references outside the marked block supply no independently specified open subquestion for this entry. The fixed Trureturing whole_block is a subsequent proof of this same positive statement.",
+  "source_digest": "f63ee3bb11d3496ccfd1351b01865e204474ef008fdaea7d1c7f038d7db7ff38",
+  "target_id": "proposition"
+}
