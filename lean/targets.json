@@ -24,6 +24,30 @@
           "value": "该猜想确定一个有理狄利克雷卷积平方根的确切既约分母，给出全局素因子公式，并证明其乘性及包含零次幂在内的素数幂取值。"
         }
       },
+      "review": {
+        "boundary_cases": "The unit starts the recurrence, the prime-factor support at one is empty, and exponent zero gives index one in each prime-power clause. Index zero is outside the source offset and uniqueness assertion.",
+        "correspondence": {
+          "conclusion": "The target includes existence and positive-index uniqueness, the product identity, unit value, coprime multiplicativity and all three statements of the prime-power formulas.",
+          "correspondence": "The definitions and conjuncts correspond to the source. There is an explicit integer equality for the unified exponent. The digit-sum bound explains the other subtractions.",
+          "definitions": "The target uses odd unitary divisor count, rational recursion over interior divisors, reduced denominator, binary digit sum, halving sum, and the two independently prescribed factors.",
+          "hypotheses": "Indices are positive and multiplicativity uses positive coprime pairs. Prime-power clauses cover natural exponents and impose the indicated prime domains.",
+          "reviewer": "site-review-jYShFg77htaX3aqQ3BqBQaRV28TDrmvrEAgKwKHsCyg",
+          "scope": "The start and end markers enclose one conjecture. The formula introduced by “Equally” combines the preceding prime cases. The fixed later proof covers the entire block.",
+          "source_statement": "OEIS A318314 internal revision #26 gives the recurrence at %F HTML line 169, the conjectured block at lines 175–184, and the start index at line 232."
+        },
+        "dependencies": "The target uses Mathlib natural divisors, coprimality, factorization, binary digits and rational denominators. The fixed Trureturing declaration supplies the proof. Lean verification is assigned to server and repository CI.",
+        "domains": "The witness is Nat → Rat with recurrence specified at positive indices. The denominator and factorization exponents are natural numbers. The cast equation compares the exponent with the integer parity expression.",
+        "evidence": {
+          "audit_sha256": "1605e817d76d0a302db2affb98748d78a02e1e2ec70d9e30fda1e7271aecda25",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e4ce71d3e20232b1d1cbfe2925138a45ac435a6018352159936dbc21790ca86a"
+        },
+        "nonvacuity": "Existence is explicit. The recursion refers to earlier positive arguments and the fixed Trureturing theorem supplies a witness and positive-index uniqueness.",
+        "preparer": "site-publication-d0b916df57c71b9b272b742d257ea918fd95836e",
+        "reviewer": "site-review-jYShFg77htaX3aqQ3BqBQaRV28TDrmvrEAgKwKHsCyg",
+        "source_sha256": "f63ee3bb11d3496ccfd1351b01865e204474ef008fdaea7d1c7f038d7db7ff38",
+        "target_digest": "101f1392b9c04459b9fc8f2f15abcb5e579d135da5386c99438690cbd38d54d6"
+      },
       "source": {
         "authors": [
           "Antti Karttunen"
@@ -34,7 +58,7 @@
         "revision": "d0b916df57c71b9b272b742d257ea918fd95836e",
         "sha256": "f63ee3bb11d3496ccfd1351b01865e204474ef008fdaea7d1c7f038d7db7ff38"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "101f1392b9c04459b9fc8f2f15abcb5e579d135da5386c99438690cbd38d54d6"
     }
   }
