@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153717-8EAE-Karttunen-A318314-Dirichlet-Square-Root-Denominators",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the denominator sequence $a$ defined below, prove the entire conjectured block in OEIS A318314:\n\n- For every positive integer $n$,\n  $$a(n)=\\mathrm{A006519}(n)\\,\\mathrm{A317934}(n)=2^{v_2(n)}B(n).$$\n- The function $a$ is multiplicative: $a(1)=1$ and $a(mn)=a(m)a(n)$ for all positive coprime integers $m,n$.\n- For every nonnegative integer $e$,\n  $$a(2^e)=2^{T(e)}.$$\n- For every odd prime $p$ and nonnegative integer $e$,\n  $$a(p^e)=2^{e-s(e)}.$$\n- Equivalently, the prime-power formulas combine into\n  $$a(p^e)=2^{(2-(p\\bmod 2))e-s(e)}$$\n  for every prime $p$ and every nonnegative integer $e$.\n\nThe recurrence determines $f$ uniquely on the positive integers. The formal statement includes its existence and positive-index uniqueness and verifies that the natural-number exponent in the combined formula agrees with the ordinary integer expression.",
+          "title": "Karttunen's denominator conjecture for the Dirichlet square root in OEIS A318314",
+          "value": "The conjecture identifies the exact reduced denominators of a rational Dirichlet convolution square root, gives a global prime-factor formula, and establishes its multiplicativity including all prime-power boundary values."
+        },
+        "zh": {
+          "statement": "对于下文定义的分母数列 $a$，证明 OEIS A318314 中整组猜想公式：\n\n- 对所有正整数 $n$，\n  $$a(n)=\\mathrm{A006519}(n)\\,\\mathrm{A317934}(n)=2^{v_2(n)}B(n).$$\n- 函数 $a$ 具有乘性，即 $a(1)=1$，且对所有互素的正整数 $m,n$，有 $a(mn)=a(m)a(n)$。\n- 对所有非负整数 $e$，\n  $$a(2^e)=2^{T(e)}.$$\n- 对所有奇素数 $p$ 及非负整数 $e$，\n  $$a(p^e)=2^{e-s(e)}.$$\n- 等价地，统一的素数幂公式为\n  $$a(p^e)=2^{(2-(p\\bmod 2))e-s(e)},$$\n  对任意素数 $p$ 及非负整数 $e$ 均成立。\n\n递推式在正整数上唯一确定 $f$。形式化命题同时包含其存在性、正指标上的唯一性，以及统一公式中的自然数指数与通常整数表达式的一致性。",
+          "title": "Karttunen 关于 OEIS A318314 狄利克雷卷积平方根分母的猜想",
+          "value": "该猜想确定一个有理狄利克雷卷积平方根的确切既约分母，给出全局素因子公式，并证明其乘性及包含零次幂在内的素数幂取值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antti Karttunen"
+        ],
+        "locator": "%F recurrence for f(n), followed by the block headed “From _Antti Karttunen_, Sep 03-07 2018: (Start, conjectured formulas)”, through the all-prime formula.",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen and Andrew Howroyd authored OEIS A318314. Karttunen proposed the conjectured formulas on September 3–7, 2018. Trureturing subsequently established the full proposition in the Lean theorem whole_block in OeisA318314.lean at the cited fixed revision.",
+        "revision": "d0b916df57c71b9b272b742d257ea918fd95836e",
+        "sha256": "f63ee3bb11d3496ccfd1351b01865e204474ef008fdaea7d1c7f038d7db7ff38"
+      },
+      "state": "preparing",
+      "target_digest": "101f1392b9c04459b9fc8f2f15abcb5e579d135da5386c99438690cbd38d54d6"
+    }
+  }
 }
